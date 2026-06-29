@@ -1,0 +1,39 @@
+[project]
+name = "tracer"
+version = "0.1.0"
+description = "Deterministic regression scoping for QA — git diff → Jira risk comment."
+authors = [{ name = "Devashish", email = "devashish.jadhav@unimarket.com" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+dependencies = [
+    "loom-tool>=0.6.3",
+    "groq>=0.9.0",
+    "httpx>=0.27.0",
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+tracer = "tracer.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tracer"]
+sources = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
